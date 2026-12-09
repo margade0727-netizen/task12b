@@ -81,5 +81,5 @@ int search_all(const unsigned char *text, size_t n,
             current = current+(size_t)skip;
         }
     }
-    return 0;
+    return SEARCH_OK;
 }
