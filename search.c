@@ -7,11 +7,26 @@
 void bm_build_rightmost(const unsigned char *pattern, size_t m,
                         ptrdiff_t right[256])
 {
+    // pattern - хайх тэмдэгт мөрийн эхлэл заах pointer
+    // m       - pattern-ийн урт
+    // right   - тэмдэгт бүрийн хамгийн баруун талын индексийг хадгалах хүснэгт
+    // c || current - одоо явж байгаа нь    
     (void)pattern;
     (void)m;
-    for (size_t c = 0; c < 256; ++c)
-        right[c] = -1;
-    /* TODO: pattern-ийг ашиглан хүснэгтээ гүйцээ. */
+
+    for (size_t c = 0; c < 256; ++c)//array ehnees suulruu ni loopleed
+        right[c] = -1; //bugdiig ni baihgui geed oruulchihna;
+
+    for (size_t i = 0; i < m; i++)  //array ehnees suulruu ni dahij loopleed
+    {
+        right[pattern[i]] = (ptrdiff_t)i; //
+        //pattern[]=play bailaa gehed
+        // i = 0: right['p'] = 0;
+        // i = 1: right['l'] = 1;
+        // i = 2: right['a'] = 2;
+        // i = 3: right['y'] = 3;
+        //bolnoo gesn ug;
+    }
 }
 
 /* TODO 2: Boyer-Moore-ийн bad-character хувилбарыг хэрэгжүүл.
