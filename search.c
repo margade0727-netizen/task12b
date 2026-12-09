@@ -48,6 +48,10 @@ int search_all(const unsigned char *text, size_t n,
     ptrdiff_t right[256];
     // Бэлтгэл O(256+m), хайлтын хамгийн муу хугацаа O(n*m).
     // Нэмэлт санах ой O(256)
+     if (pattern == NULL || emit == NULL || m == 0 ||
+        m > (size_t)PTRDIFF_MAX || (n > 0 && text == NULL)) {
+        return SEARCH_BAD_ARGUMENT;
+    }
     if (m > n){
     return SEARCH_OK;
     } 
