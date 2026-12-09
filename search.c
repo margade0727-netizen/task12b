@@ -11,9 +11,6 @@ void bm_build_rightmost(const unsigned char *pattern, size_t m,
     // m       - pattern-ийн урт
     // right   - тэмдэгт бүрийн хамгийн баруун талын индексийг хадгалах хүснэгт
     // c || current - одоо явж байгаа нь    
-    (void)pattern;
-    (void)m;
-
     for (size_t c = 0; c < 256; ++c)//array ehnees suulruu ni loopleed
         right[c] = -1; //bugdiig ni baihgui geed oruulchihna;
 
@@ -51,6 +48,10 @@ int search_all(const unsigned char *text, size_t n,
     ptrdiff_t right[256];
     // Бэлтгэл O(256+m), хайлтын хамгийн муу хугацаа O(n*m).
     // Нэмэлт санах ой O(256)
+    if (m > n){
+    return SEARCH_OK;
+    } 
+
     bm_build_rightmost(pattern, m, right);
     size_t current = 0; //loop haana yvjiga ni
     ptrdiff_t skip, temp, mismatch_position; //skip - hedeer unjih
