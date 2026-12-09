@@ -69,7 +69,7 @@ int search_all(const unsigned char *text, size_t n,
         if (temp < 0){
             //buh temdegt taarsan
             if (emit(current, context) != 0)
-                break;
+                return SEARCH_OK;
             current++;
         }
         else
